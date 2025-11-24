@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; background-color: #f5f5f5; }
+.container { width: 700px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 8px; border: 1px solid #ddd; text-align: center; }
+a { text-decoration: none; color: #3498db; }
+a:hover { text-decoration: underline; }
+button { padding: 8px 15px; background-color: #3498db; color: #fff; border: none; cursor: pointer; }
+button:hover { background-color: #2980b9; }
+canvas { margin-top: 20px; }
+

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/add">Add New Expense</a>
+<h2>Total Expenses: ₹{{ "%.2f"|format(total) }}</h2>
+
+<h3>Expenses by Category</h3>
+<canvas id="categoryChart" width="400" height="200"></canvas>
+
+<h3>Monthly Expenses</h3>
+<canvas id="monthlyChart" width="400" height="200"></canvas>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    {% for expense in expenses %}
+    <tr>
+        <td>{{ expense.title }}</td>
+        <td>₹{{ "%.2f"|format(expense.amount) }}</td>
+        <td>{{ expense.category }}</td>
+        <td>{{ expense.date.strftime("%Y-%m-%d") }}</td>
+        <td><a href="/delete/{{ expense.id }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Pie Chart: Category-wise
+const ctx1 = document.getElementById('categoryChart').getContext('2d');
+const categoryChart = new Chart(ctx1, {
+    type: 'pie',
+    data: {
+        labels: {{ chart_labels|tojson }},
+        datasets: [{
+            data: {{ chart_values|tojson }},
+            backgroundColor: [
+                '#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6',
+                '#1abc9c', '#e67e22', '#34495e', '#95a5a6'
+            ],
+        }]
+    },
+    options: {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        let label = context.label || '';
+                        let value = context.raw || 0;
+                        return label + ': ₹' + value.toFixed(2);
+                    }
+                }
+            },
+            legend: { position: 'bottom' }
+        }
+    }
+});
+
+// Bar Chart: Monthly Expenses
+const ctx2 = document.getElementById('monthlyChart').getContext('2d');
+const monthlyChart = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+        labels: {{ months|tojson }},
+        datasets: [{
+            label: 'Monthly Expenses (₹)',
+            data: {{ monthly_values|tojson }},
+            backgroundColor: '#3498db'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+{% endblock %}
