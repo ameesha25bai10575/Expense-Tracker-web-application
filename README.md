@@ -33,7 +33,7 @@ Development Tools: VS Code / PyCharm / Any text editor, Web browser
 
 Installation & Setup
 1. Clone the repository
-git clone <your-repo-link>
+git clone https://github.com/ameesha25bai10575/Expense-Tracker-web-application.githttps://github.com/ameesha25bai10575/Expense-Tracker-web-application.git
 cd expense_tracker
 
 2. Install dependencies
